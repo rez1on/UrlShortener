@@ -1,0 +1,51 @@
+<h1>URL Shortener</h1>
+<hr>
+
+<div *ngIf="isLoggedIn" class="card mb-4">
+  <div class="card-body">
+    <h5 class="card-title">Add new URL</h5>
+    <div *ngIf="errorMessage" class="alert alert-danger">{{ errorMessage }}</div>
+
+    <form (ngSubmit)="onAddUrl()" class="form-inline">
+      <div class="form-group mb-2">
+        <label for="longUrl" class="sr-only">URL</label>
+        <input type="url" class="form-control" id="longUrl"
+               placeholder="https://example.com"
+               [(ngModel)]="newUrl" name="newUrl" required>
+      </div>
+      <button type="submit" class="btn btn-primary mb-2 ml-2">Shorten</button>
+    </form>
+  </div>
+</div>
+
+<h3>All URLs</h3>
+<table class="table table-striped" *ngIf="urls.length > 0; else noUrls">
+  <thead>
+    <tr>
+      <th>Long URL</th>
+      <th>Short URL</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let url of urls">
+      <td>{{ url.longUrl }}</td>
+      <td>
+        <a [href]="url.shortUrl" target="_blank">{{ url.shortUrl }}</a>
+      </td>
+      <td>
+        <a *ngIf="isLoggedIn" [routerLink]="['/info', url.id]" class="btn btn-sm btn-info mr-2">Info</a>
+
+        <button *ngIf="isLoggedIn && (isAdmin || currentUserId === url.createdById)"
+                (click)="onDelete(url.id)"
+                class="btn btn-sm btn-danger">
+          Delete
+        </button>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<ng-template #noUrls>
+  <p>No URLs have been shortened yet.</p>
+</ng-template>

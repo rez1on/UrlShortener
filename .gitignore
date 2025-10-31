@@ -1,0 +1,15 @@
+# Visual Studio / .NET
+.vs/
+*/[Bb]in/
+*/[Oo]bj/
+*.user
+Properties/launchSettings.json
+
+# Database
+*.db
+
+# Node.js (ClientApp)
+*/node_modules/
+
+# Angular build cache
+.angular/

@@ -1,0 +1,1 @@
+This URL Shortener uses a custom algorithm. When a new URL is submitted, the system generates a unique 6-character alphanumeric code using the C# Random generator. It guarantees uniqueness by checking against the database.

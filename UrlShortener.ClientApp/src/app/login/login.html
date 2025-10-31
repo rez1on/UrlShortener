@@ -1,0 +1,17 @@
+<h2>Login</h2>
+<div *ngIf="errorMessage" class="alert alert-danger">{{ errorMessage }}</div>
+
+<form (ngSubmit)="onLogin()">
+  <div class="form-group">
+    <label for="email">Email</label>
+    <input type="email" class="form-control" id="email"
+           [(ngModel)]="model.email" name="email" required>
+  </div>
+  <div class="form-group">
+    <label for="password">Password</label>
+    <input type="password" class="form-control" id="password"
+           [(ngModel)]="model.password" name="password" required>
+  </div>
+  <br>
+  <button type="submit" class="btn btn-primary">Login</button>
+</form>

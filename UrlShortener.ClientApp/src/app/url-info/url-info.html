@@ -1,0 +1,28 @@
+<div *ngIf="urlDetails; else loading">
+  <h1>URL Details</h1>
+  <hr>
+  <dl class="row">
+    <dt class="col-sm-3">ID</dt>
+    <dd class="col-sm-9">{{ urlDetails.id }}</dd>
+
+    <dt class="col-sm-3">Original (Long) URL</dt>
+    <dd class="col-sm-9">{{ urlDetails.longUrl }}</dd>
+
+    <dt class="col-sm-3">Short URL</dt>
+    <dd class="col-sm-9">
+      <a [href]="urlDetails.shortUrl" target="_blank">{{ urlDetails.shortUrl }}</a>
+    </dd>
+
+    <dt class="col-sm-3">Created Date</dt>
+    <dd class="col-sm-9">{{ urlDetails.createdDate | date:'medium' }}</dd>
+
+    <dt class="col-sm-3">Created By</dt>
+    <dd class="col-sm-9">{{ urlDetails.createdByEmail }}</dd>
+  </dl>
+
+  <a routerLink="/" class="btn btn-primary">Back to list</a>
+</div>
+
+<ng-template #loading>
+  <p>Loading details...</p>
+</ng-template>
